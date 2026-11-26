@@ -1,0 +1,220 @@
+<%@ page import="java.sql.*, javax.sql.*, java.util.HashSet, java.util.ArrayList, java.util.Iterator, java.io.*"%>
+
+<%@page import="com.oreilly.servlet.*,java.sql.*,java.lang.*,databaseconnection.*,databaseconnection1.*,databaseconnection2.*,databaseconnection3.*,java.text.SimpleDateFormat,java.util.*,java.io.*,javax.servlet.*, javax.servlet.http.*" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+
+	zenlike1.0 by nodethirtythree design
+	http://www.nodethirtythree.com
+
+-->
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+<title>Multi Cloud</title>
+
+
+<style type="text/css">
+textarea{
+	border: 3px solid green;
+	padding: 5px;
+	background-color:#F4FFF4;
+	}
+.b:hover{
+border-size:3px;
+border-color:red;
+}
+.b1
+{
+background-color: #color;
+border-bottom:solid;
+border-left: #FFEEEE;
+border-right:solid;
+border-top: #EEEEEE;
+color: brown;
+font-family: Verdana, Arial
+
+}
+</style>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<link rel="stylesheet" type="text/css" href="default.css" />
+<meta charset='utf-8'>
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="styles_1.css">
+   <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
+   <script src="script.js"></script>
+</head>
+<body>
+<%
+	
+
+/*String u=(String)session.getAttribute("u");
+String name=(String)session.getAttribute("name");
+String f=(String)session.getAttribute("f");
+String kbs=(String)session.getAttribute("kbs");
+*/
+	
+String fid=(String)session.getAttribute("fid1");
+	String name=(String)session.getAttribute("name");
+	//System.out.println(fid);
+	Blob file1= null,file2=null,file3=null;
+	String data1=null,data2=null,data3=null,fn=null,fs=null;
+	Connection con = null,con1 = null,con2 = null;
+	PreparedStatement ps = null,ps1 = null,ps2 = null;
+	ResultSet rs = null,rs1 = null,rs2 = null;
+		
+
+	
+	try
+	{
+		 Class.forName("com.mysql.jdbc.Driver");	
+			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/cloudserver1","root","root");
+		ps = con.prepareStatement("select uid,name,fid,fname,fsize,AES_DECRYPT(b1,'key'),date from filestore where fid ='"+fid+"'");
+		rs = ps.executeQuery();
+		while(rs.next())
+		{
+		fn=rs.getString(4);
+		fs=rs.getString(5);
+		
+		file1=rs.getBlob(6);
+		}
+		
+		
+		
+		
+		byte[] bdata = file1.getBytes(1, (int)file1.length());
+        data1 = new String(bdata);
+        
+	
+	}
+		catch(Exception e)
+	{
+	System.out.println("Exception :"+e);
+	}
+	
+	try
+	{
+		Class.forName("com.mysql.jdbc.Driver");	
+			con1 = DriverManager.getConnection("jdbc:mysql://localhost:3306/cloudserver2","root","root");
+		ps1 = con1.prepareStatement("select uid,name,fid,fname,fsize,AES_DECRYPT(b2,'key'),date from filestore where fid ='"+fid+"'");
+		rs1 = ps1.executeQuery();
+		while(rs1.next())
+		{
+		
+		file2=rs1.getBlob(6);
+		}
+		
+		
+		
+		byte[] bdata1 = file2.getBytes(1, (int)file2.length());
+        data2 = new String(bdata1);
+        
+	
+	}
+		catch(Exception e1)
+	{
+	out.println("Exception :"+e1);
+	}
+	
+	try
+	{
+		Class.forName("com.mysql.jdbc.Driver");	
+			con2 = DriverManager.getConnection("jdbc:mysql://localhost:3306/cloudserver3","root","root");
+		ps2 = con2.prepareStatement("select uid,name,fid,fname,fsize,AES_DECRYPT(b3,'key'),date from filestore where fid ='"+fid+"'");
+		rs2 = ps2.executeQuery();
+		while(rs2.next())
+		{
+		
+		file3=rs2.getBlob(6);
+		}
+		
+		
+		byte[] bdata2 = file3.getBytes(1, (int)file3.length());
+        data3 = new String(bdata2);
+        
+	
+	}
+		catch(Exception e2)
+	{
+	out.println("Exception :"+e2);
+	}
+	
+	%>
+<div id="upbg"></div>
+
+<div id="outer"> 
+  <div id="header"> 
+    <div id="headercontent" style="top: 12px; height: 46px; left: 10px; width: 959px;">  
+     <h2 align="center"><FONT><FONT><FONT><FONT size="4" color="orange"><img src="images/Cool276907228248920.png" width="1059"></FONT></FONT></FONT></FONT></h2>
+    </div>
+  </div>
+  <div id='cssmenu' >
+<ul>
+    <li ><a href="user_home.jsp" >User Home</a></li>
+      <li><a href="file_upload.jsp" >File Upload</a></li>
+      <li class="active"><a href="file_update.jsp" >File Update</a></li>
+       <li><a href="file_request2.jsp" >User Requests</a></li>
+     
+       <li><a href="index.html" >Logout</a></li>
+       <li><BR><font color="red" size="4">Welcome to</font><font color="#99FFFF" size="6" ><strong><em><%=name%></em></strong></font></li>
+</ul>
+    <br />
+   </div>
+  <div id="menubottom"></div>
+  <div id="content"> 
+    <!-- Normal content: Stuff that's not going to be put in the left or right column. -->
+    <p><img src="images/upload.png" width="40" height="40">&nbsp;&nbsp; <strong><em><font color="#990000" size="+1" face="Verdana, Arial, Helvetica, sans-serif" style="text-decoration:underline">File 
+      Update</font></em></strong> <br/>
+      <br/>
+    </p>
+    <!-- Primary content: Stuff that goes in the primary content column (by default, the left column) -->
+    <div id="primarycontainer"> 
+      <!-- Primary content area start -->
+      <div class="box"> 
+        <form name="s" action="file_update3.jsp" method="post" onsubmit="return valid()">
+          <table width="799" height="720" align="center" cellpadding="20" cellspacing="20">
+            <tr> 
+              <td width="163" ><font face="Courier New" size="+1"><strong>&nbsp;&nbsp;File 
+                Name&nbsp;&nbsp;&nbsp;:</strong></font></td>
+              <td width="299">&nbsp;&nbsp;&nbsp;&nbsp; <em><strong><font color="#FF3333" size="+1"><%=fn%></font></strong></em></td>
+            </tr>
+            <tr> 
+              <td height="75" ><font face="Courier New" size="+1"><strong>&nbsp;&nbsp;File 
+                Size&nbsp;&nbsp;&nbsp;:</strong></font></td>
+              <td>&nbsp;&nbsp;&nbsp;&nbsp; <strong><font color="#333300" size="+1" face="Arial, Helvetica, sans-serif"><%=fs%></font></strong><em><strong><font face="Times New Roman, Times, serif" color="#000000" size="+1">&nbsp;&nbsp;</font></strong></em><strong><font color="#EF4B5B" face="Times New Roman, Times, serif" size="+1"><em>KB</em></font></strong></td>
+            </tr>
+            <tr> 
+              <td><font face="Courier New" size="+1"><strong>&nbsp;&nbsp;Fragment 1</strong></font>&nbsp;:</td>
+              <td>&nbsp;&nbsp;&nbsp;&nbsp; <textarea name="b1" cols="45" rows="5" class="b"><%=data1%></textarea></td>
+            </tr>
+            <tr> 
+              <td><font face="Courier New" size="+1"><strong>&nbsp;&nbsp;Fragment 2</strong></font>&nbsp;:</td>
+              <td>&nbsp;&nbsp;&nbsp;&nbsp; <textarea name="b2" cols="45" rows="5" class="b"><%=data2%></textarea></td>
+            </tr>
+            <tr> 
+              <td><font face="Courier New" size="+1"><strong>&nbsp;&nbsp;Fragment 3</strong></font>&nbsp;:</td>
+              <td>&nbsp;&nbsp;&nbsp;&nbsp; <textarea name="b3" cols="45" rows="5" class="b"><%=data3%></textarea></td>
+            </tr>
+            <tr> 
+              <td></td>
+              <td align="center"><input type="submit" name="s" value="&nbsp;&nbsp;&nbsp;UPDATE&nbsp;&nbsp&nbsp;" class="b1" ></td>
+            </tr>
+          </table>
+        </form>
+      </div>
+      <!-- Primary content area end -->
+    </div>
+    <!-- Secondary content: Stuff that goes in the secondary content column (by default, the narrower right column) -->
+  </div>
+  <div id="footer"> 
+    <div class="left"><strong><font color="#990033" face="Geneva, Arial, Helvetica, sans-serif"></font></strong></div>
+    <!--  <div class="right">Design by <a href="http://www.nodethirtythree.com/">NodeThirtyThree 
+      Design</a></div>-->
+  </div>
+</div>
+
+</body>
+</html>
+
